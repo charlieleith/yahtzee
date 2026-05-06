@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  /* felt table greens */
+  --color-felt-deep: #0b2a1d;
+  --color-felt: #143f2c;
+  --color-felt-mid: #1c5a3f;
+  --color-felt-light: #2a7553;
+  --color-felt-glow: #3d9270;
+
+  /* warm cream paper */
+  --color-cream: #f3e9d0;
+  --color-cream-2: #ebdfc0;
+  --color-cream-deep: #d8c89e;
+  --color-paper-line: #b9a87c;
+
+  /* ink */
+  --color-ink: #1a1410;
+  --color-ink-2: #3d2f24;
+  --color-ink-faded: #7a684f;
+  --color-ink-rule: #4a3a2a;
+
+  /* brass accents */
+  --color-brass: #c8a358;
+  --color-brass-bright: #ecd394;
+  --color-brass-deep: #8c6f33;
+
+  /* dice */
+  --color-ivory: #f8f3e2;
+  --color-ivory-2: #ebe2c9;
+  --color-ivory-shadow: #b8ad8c;
+  --color-pip: #1a1410;
+
+  --font-display: var(--font-fraunces), "Times New Roman", "Georgia", serif;
+  --font-mono: var(--font-mono-serif), ui-monospace, "DM Mono", "Menlo", monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--color-felt-deep);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02", "lnum";
+}
+
+/* Felt-table noise texture */
+.felt-bg {
+  background-color: var(--color-felt);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(ellipse 100% 70% at 50% 100%, rgba(0, 0, 0, 0.45), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* Cream paper texture */
+.paper-bg {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 30% 0%, rgba(255, 250, 230, 0.7), transparent 70%),
+    radial-gradient(ellipse 100% 80% at 70% 100%, rgba(140, 110, 60, 0.18), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.65  0 0 0 0 0.55  0 0 0 0 0.30  0 0 0 0.20 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+/* Brass thread divider */
+.brass-rule {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-brass-deep) 8%,
+    var(--color-brass-bright) 50%,
+    var(--color-brass-deep) 92%,
+    transparent 100%
+  );
+}
+
+/* Dice tumble */
+@keyframes tumble {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-14px) rotate(95deg) scale(1.08);
+  }
+  40% {
+    transform: translateY(-2px) rotate(200deg) scale(0.95);
+  }
+  60% {
+    transform: translateY(-9px) rotate(305deg) scale(1.04);
+  }
+  80% {
+    transform: translateY(-1px) rotate(395deg) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) rotate(450deg) scale(1);
+  }
+}
+.animate-tumble {
+  animation: tumble 600ms cubic-bezier(0.45, 0.05, 0.4, 1.05);
+}
+
+@keyframes settle {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-settle {
+  animation: settle 220ms ease-out;
+}
+
+/* Score commit pulse */
+@keyframes inkpulse {
+  0% {
+    background-color: rgba(200, 163, 88, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.animate-inkpulse {
+  animation: inkpulse 700ms ease-out;
+}
+
+/* Active player pulse */
+@keyframes active-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 211, 148, 0.45),
+      inset 0 0 0 1px var(--color-brass);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(236, 211, 148, 0),
+      inset 0 0 0 1px var(--color-brass-bright);
+  }
+}
+.animate-active {
+  animation: active-glow 2s ease-in-out infinite;
+}
+
+/* Confetti for game over */
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+.confetti-piece {
+  animation: fall linear forwards;
+}
+
+/* Subtle reveal */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 380ms ease-out both;
+}
+
+/* Hide scrollbar on the score sheet but keep functionality */
+.scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 58, 42, 0.35) transparent;
+}
+.scroll-soft::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: rgba(74, 58, 42, 0.35);
+  border-radius: 3px;
+}
+
+/* Tabular numerals for scoresheet */
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
